@@ -1,0 +1,16 @@
+ELECTRICITY SHARE — NATIVE ANDROID PROJECT
+
+This project is a real native Android app using Kotlin + Jetpack Compose.
+It is not a web app and does not require a browser or server.
+
+To produce the installable APK:
+- Open this folder in Android Studio.
+- Install Android SDK Platform 35 if prompted.
+- Wait for Gradle sync.
+- Build > Build Bundle(s) / APK(s) > Build APK(s).
+
+APK output:
+app/build/outputs/apk/debug/app-debug.apk
+
+Minimum Android version: 6.0 (API 23).
+The APK could not be compiled in the current environment because Android SDK/Gradle are not installed here.
