@@ -197,7 +197,7 @@ class MainActivity : ComponentActivity() {
     TopAppBar(title={ Text("Electricity Share", color=Color.White, fontWeight=FontWeight.Bold) }, navigationIcon={Icon(Icons.Default.Bolt,null,tint=Color.White)}, colors=TopAppBarDefaults.topAppBarColors(containerColor=Red))
 }
 
-@Composable fun Field(label:String, value:String, numeric:Boolean=false, change:(String)->Unit, readOnly:Boolean=false) {
+@Composable fun Field(label: String, value: String, numeric: Boolean = false, readOnly: Boolean = false, change: (String) -> Unit) {
     OutlinedTextField(value=value,onValueChange=change,label={Text(label)}, modifier=Modifier.fillMaxWidth(), singleLine=true, readOnly=readOnly,
         keyboardOptions=KeyboardOptions(keyboardType=if(numeric) KeyboardType.Number else KeyboardType.Text), shape=RoundedCornerShape(12.dp))
 }
