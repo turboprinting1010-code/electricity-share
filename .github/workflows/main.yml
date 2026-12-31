@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -21,10 +22,14 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Build APK
-        run: gradle assembleDebug
+      - name: Find and build Android project
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name settings.gradle.kts -print -quit)")
+          echo "Project found at: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: Electricity-Share-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: '**/app/build/outputs/apk/debug/*.apk'
